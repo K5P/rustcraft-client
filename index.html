@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rustcraft Client — Private alpha for Windows</title>
+  <meta name="description" content="Explore Rustcraft Client, an independent Windows launcher and game client for Minecraft: Java Edition, built in Rust.">
+  <link rel="icon" href="assets/client.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a href="#top" class="brand"><img src="assets/logo.png" alt="" width="32" height="32">Rustcraft</a>
+      <a href="#preview">Preview</a>
+      <a href="#privacy">Privacy</a>
+      <a class="contact" href="https://github.com/K5P">K5P on GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="status">Private alpha · Windows</div>
+        <h1>Rustcraft <span>Client</span></h1>
+        <p>An independent launcher and game client for Minecraft: Java Edition, built in Rust. Open a saved world, track waypoints and customize your HUD.</p>
+        <a class="action" href="#preview">Explore the client <span aria-hidden="true">↓</span></a>
+        <small>Private testing only. No public download yet.</small>
+      </div>
+    </section>
+    <section class="wrap preview" id="preview">
+      <div>
+        <p class="label">Inside the alpha</p>
+        <h2>From desktop to world</h2>
+        <div class="choices" role="group" aria-label="Choose a screenshot">
+          <button aria-pressed="true" aria-controls="shot" data-image="client-home" data-alt="Rustcraft home screen showing Play, Worlds, Mods and Resolution">
+            <strong>01 &nbsp; Launcher</strong>
+            Start Rustcraft and choose your window resolution. Minimize the launcher automatically while you play.
+          </button>
+          <button aria-pressed="false" aria-controls="shot" data-image="client-worlds" data-alt="The Worlds screen lists local saves with a Play world button beside each one">
+            <strong>02 &nbsp; Local worlds</strong>
+            Search your singleplayer saves, sorted by recent activity, and jump straight into a world.
+          </button>
+          <button aria-pressed="false" aria-controls="shot" data-image="custom-mods" data-alt="In-game mod settings with the FPS position, text color and opacity controls">
+            <strong>03 &nbsp; In-game mods</strong>
+            Configure 18 built-in mods in the game. Adjust the FPS counter, pick a custom color or mark a waypoint.
+          </button>
+        </div>
+      </div>
+      <a id="full" href="assets/client-home.png" target="_blank" rel="noopener">
+        <img id="shot" src="assets/client-home.png" alt="Rustcraft home screen showing Play, Worlds, Mods and Resolution">
+        View full screenshot ↗
+      </a>
+    </section>
+    <section class="wrap policy" id="privacy">
+      <div>
+        <p class="label">Privacy &amp; account access</p>
+        <h2>What the client uses</h2>
+        <p>Rustcraft is in private testing. Access to Minecraft online services requires approval from Mojang. Online sign-in is currently unavailable.</p>
+      </div>
+      <div>
+        <h3>Microsoft sign-in</h3>
+        <p>The launcher uses Microsoft’s OAuth device flow. Enter the code from your own launcher on Microsoft’s website. Your password stays with Microsoft. This website never requests a code or password.</p>
+        <p>The client contacts Microsoft, Xbox Live and Minecraft services to authenticate your account, check Java Edition ownership, retrieve your player profile and support authenticated multiplayer.</p>
+        <h3>Local data and sessions</h3>
+        <p>The launcher reads local save names and mod settings and stores launch preferences on your PC. It keeps session tokens in memory until sign-out or exit. When you launch the game, the Minecraft token is passed as a process argument, which may be visible to local diagnostic tools. Avoid sharing process logs. Signing out does not close an active game.</p>
+        <h3>Website and contact</h3>
+        <p>This site includes no analytics or advertising cookies. GitHub Pages may log visitor IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>. For project questions, visit <a href="https://github.com/K5P">K5P on GitHub</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <b>Rustcraft Client · K5P</b>
+    <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+    <a href="assets/Inter-OFL.txt">Inter font license</a>
+  </footer>
+  <script>
+    const shot = document.querySelector('#shot');
+    const buttons = document.querySelectorAll('.choices button');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        shot.src = `assets/${button.dataset.image}.png`;
+        shot.alt = button.dataset.alt;
+        document.querySelector('#full').href = shot.src;
+      });
+    }
+  </script>
+</body>
+</html>
